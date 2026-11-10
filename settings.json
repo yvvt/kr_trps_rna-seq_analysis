@@ -1,0 +1,17 @@
+{
+  "sheet": "gene_count",
+  "min_cpm": 0.5,
+  "min_libraries": 1,
+  "prior_count": 4.0,
+  "use_cache": true,
+  "fdr_cutoff": 0.1,
+  "min_fold_change": 2.0,
+  "gmt_path": "D:/книги&статьи/биология/данные_секвинирования/idep_KEGG.gmt",
+  "mapping_path": "D:/книги&статьи/биология/данные_секвинирования/ensembl_to_gs.tsv",
+  "min_set_size": 5,
+  "max_set_size": 500,
+  "top_annot": 25,
+  "top_heat": 50,
+  "top_dot": 20,
+  "csv_sep": ";"
+}

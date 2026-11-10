@@ -1,0 +1,354 @@
+pathway;pvalue_a;pvalue_b
+Cytokine-cytokine receptor interaction;1.9273836131975686e-13;8.622950647745324e-15
+Influenza A;4.338906835176636e-12;9.916882043683731e-12
+Viral protein interaction with cytokine and cytokine receptor;6.44454992955214e-12;6.189493596446223e-13
+Herpes simplex virus 1 infection;2.019248550541872e-08;3.955113155412324e-08
+Coronavirus disease-COVID-19;5.085884307837188e-08;1.0356027274653293e-07
+NOD-like receptor signaling pathway;9.410720454442566e-08;1.7682232909704835e-07
+Cytosolic DNA-sensing pathway;2.3303966244463366e-07;3.6012141768631425e-07
+Toll-like receptor signaling pathway;9.20151683886217e-07;2.2184030542337097e-07
+Epstein-Barr virus infection;2.88823316058374e-06;5.081282939391854e-06
+Rheumatoid arthritis;4.215577721217486e-06;8.95786852169326e-07
+RIG-I-like receptor signaling pathway;5.909067668245187e-06;8.443383781098386e-06
+Measles;6.343547825087031e-06;1.0059359296342625e-05
+Staphylococcus aureus infection;2.02850412307731e-05;2.715456813045278e-05
+Hepatitis C;3.0915667542706304e-05;4.8099582579462334e-05
+Pertussis;9.672968080270135e-05;0.00013164477543676408
+Lipid and atherosclerosis;0.00023586347442258428;0.00011062154467680372
+African trypanosomiasis;0.0003667321232099421;0.00044206282549408933
+Complement and coagulation cascades;0.0005443026085737991;0.0006927386138907041
+Malaria;0.0006279692876089124;0.0007770920982424162
+Human immunodeficiency virus 1 infection;0.0007106470078122525;0.0010511905240591665
+Cell adhesion molecules;0.000802054515522663;0.0010919135247217265
+Hepatitis B;0.0010195474938952103;0.0014412719964073382
+Graft-versus-host disease;0.0015356572936714356;0.0017836163021977258
+TNF signaling pathway;0.0015894930351404092;0.0021420433584777698
+AGE-RAGE signaling pathway in diabetic complications;0.0016590270760458933;0.0021875335690948517
+Viral life cycle-HIV-1;0.001756779715665944;0.0022114612819279355
+PD-L1 expression and PD-1 checkpoint pathway in cancer;0.0019391884614904222;0.0024958500597350303
+Kaposi sarcoma-associated herpesvirus infection;0.002630452259609127;0.00365137394021197
+Antigen processing and presentation;0.0027243876158352227;0.0033316536011543866
+Intestinal immune network for IgA production;0.0029055953116032436;0.003364489036116113
+Hematopoietic cell lineage;0.0030434244461661625;0.0037178362822173623
+Th1 and Th2 cell differentiation;0.003139337305720436;0.00392617267562232
+NF-kappa B signaling pathway;0.003434059798714515;0.0043859985007455625
+Systemic lupus erythematosus;0.0037481550042551357;0.00467746519135477
+Leishmaniasis;0.004604154338835196;0.005600571352689042
+Inflammatory bowel disease;0.004648433190703796;0.005515567224471123
+Phagosome;0.0054249021134546134;0.007019897770354878
+Tuberculosis;0.00810027829002087;0.010593677373822587
+Th17 cell differentiation;0.008224984653902825;0.010154918590305099
+Adipocytokine signaling pathway;0.009379219052264817;0.011313475093309584
+Autoimmune thyroid disease;0.01001462917896592;0.011186662893065717
+Allograft rejection;0.01001462917896592;0.011186662893065717
+Chemokine signaling pathway;0.01249690421129625;0.005567568427858762
+Chagas disease;0.013969706938592794;0.00508878423103411
+JAK-STAT signaling pathway;0.014178155810432065;0.01768402074035935
+Legionellosis;0.014362576279288585;0.016850821014678594
+Natural killer cell mediated cytotoxicity;0.02061417932669285;0.02458434182490825
+Type I diabetes mellitus;0.022398079467250618;0.024902704451462237
+Wnt signaling pathway;0.022843990072828686;0.011131181910323328
+Asthma;0.023418818394787006;0.025274785655355188
+Human papillomavirus infection;0.0236358207848731;0.032254451480479084
+Mineral absorption;0.03955730490721704;0.04482560855415144
+C-type lectin receptor signaling pathway;0.044863178495435724;0.0527540169044976
+Human cytomegalovirus infection;0.050564693395326835;0.02968284452641978
+IL-17 signaling pathway;0.05521496208441616;0.02025795392632169
+Pyrimidine metabolism;0.059680057593600414;0.0672472285099468
+Viral myocarditis;0.059680057593600414;0.0672472285099468
+Nucleotide metabolism;0.06752429152798904;0.07737487895162819
+PI3K-Akt signaling pathway;0.06864604232874973;0.08756735866148524
+Primary immunodeficiency;0.07625686571205616;0.08182535839848981
+Yersinia infection;0.08012610106388629;0.09438656207934847
+B cell receptor signaling pathway;0.10301362314578508;0.11501604934228529
+PPAR signaling pathway;0.11303733309498334;0.12598140159863358
+Human T-cell leukemia virus 1 infection;0.11844544584506492;0.1412223183020428
+Alcoholic liver disease;0.1317578977732732;0.15082711448545813
+Arrhythmogenic right ventricular cardiomyopathy;0.1343018694849345;0.14915083155036388
+Pathways in cancer;0.1344094166188976;0.17150409491694568
+Parathyroid hormone synthesis secretion and action;0.13955904050544043;0.06620174619747958
+Transcriptional misregulation in cancer;0.15653553562576353;0.18041520260886787
+Necroptosis;0.15672483108784513;0.17842461396451015
+Hypertrophic cardiomyopathy;0.1570514649457265;0.17380754092962145
+Fanconi anemia pathway;0.16041477410507707;0.17447794276559833
+TGF-beta signaling pathway;0.16388465262533258;0.18386107976409513
+Amoebiasis;0.1749822924034105;0.19315190689978054
+Maturity onset diabetes of the young;0.1966162075508337;0.2040029320145688
+Notch signaling pathway;0.1990170759727923;0.07579755807820872
+Pathogenic Escherichia coli infection;0.20176302938528254;0.23023429639405682
+Calcium signaling pathway;0.2283395484912737;0.25918234418158054
+Salmonella infection;0.2305166171459859;0.26652596358689673
+Virion-Herpesvirus;0.24534055441882652;0.2542505633194001
+Taurine and hypotaurine metabolism;0.24534055441882652;0.2542505633194001
+Glycosphingolipid biosynthesis-globo and isoglobo series;0.24534055441882652;0.2542505633194001
+Breast cancer;0.25109350911541156;0.2778498842139769
+Neuroactive ligand-receptor interaction;0.252300423580596;0.28222933546599827
+Neutrophil extracellular trap formation;0.262757680347138;0.2902744479575246
+Phenylalanine metabolism;0.2685851354706091;0.2781741809777769
+Nicotinate and nicotinamide metabolism;0.27015314332517304;0.28592684987038464
+ABC transporters;0.28166283886491167;0.09441729165814305
+Primary bile acid biosynthesis;0.291115059810989;0.3013316755785132
+Fatty acid degradation;0.29315690411931744;0.3098335000665483
+cAMP signaling pathway;0.29974751522393406;0.3327939307151359
+Thyroid cancer;0.3046254096912326;0.3217285224492345
+Cytoskeleton in muscle cells;0.31396315218989324;0.3509565630966068
+Apoptosis;0.3165486572683283;0.34715362181973525
+Toxoplasmosis;0.32151004729508975;0.34858978962947645
+Insulin resistance;0.32151004729508975;0.34858978962947645
+MAPK signaling pathway;0.3251145096550621;0.36849589955718887
+Bladder cancer;0.3274491148545295;0.3453541840115719
+Linoleic acid metabolism;0.3341179942237994;0.3454454780764284
+ECM-receptor interaction;0.34052866701652956;0.36407061235821186
+Protein digestion and absorption;0.34052866701652956;0.16751510561550734
+Non-small cell lung cancer;0.34052866701652956;0.36407061235821186
+Glycosphingolipid biosynthesis-lacto and neolacto series;0.35463287320196535;0.36644844826196643
+alpha-Linolenic acid metabolism;0.35463287320196535;0.36644844826196643
+Axon guidance;0.37068705132063884;0.40729678552148507
+Cysteine and methionine metabolism;0.37241871454878156;0.3917200290031168
+Fatty acid biosynthesis;0.3745168737369589;0.38677866896650015
+Nicotine addiction;0.3745168737369589;0.38677866896650015
+Osteoclast differentiation;0.3776632496850976;0.40700183581928645
+Dilated cardiomyopathy;0.3827178967359141;0.407704765146329
+Glutathione metabolism;0.3834791936174649;0.40308615788284424
+Proteasome;0.3834791936174649;0.40308615788284424
+Hippo signaling pathway;0.40217382252541745;0.4363242884161412
+Vitamin digestion and absorption;0.4124691076319507;0.42550621967830443
+Viral carcinogenesis;0.42574502595249564;0.46424367507253816
+Tyrosine metabolism;0.4305743098503974;0.4439445339255033
+Butanoate metabolism;0.4305743098503974;0.4439445339255033
+Basal cell carcinoma;0.4374100589941764;0.45828930017968406
+Steroid biosynthesis;0.44812260708142976;0.46179211022932504
+Proximal tubule bicarbonate reclamation;0.44812260708142976;0.1226881604567169
+Gastric cancer;0.45391433040453416;0.48532965716077336
+Amphetamine addiction;0.4582602277399431;0.4795322902479531
+Signaling pathways regulating pluripotency of stem cells;0.460713523135139;0.49225830960018097
+Glycosaminoglycan biosynthesis-heparan sulfate/heparin;0.46513109799535896;0.4790678417611859
+Fatty acid metabolism;0.47865533584528014;0.5002567361901803
+Cushing syndrome;0.4876017810516851;0.32172337647174226
+Shigellosis;0.4892842764288471;0.5323936241640608
+Pancreatic secretion;0.4985738671532583;0.2497657258571999
+Prolactin signaling pathway;0.5179985746228868;0.5400775923823751
+HIF-1 signaling pathway;0.5193550109471766;0.5470050794528375
+Growth hormone synthesis secretion and action;0.5193550109471766;0.5470050794528375
+Platelet activation;0.5564043991764924;0.5842227984951415
+Steroid hormone biosynthesis;0.570406140717751;0.21410671829736969
+Epithelial cell signaling in Helicobacter pylori infection;0.5731924034091928;0.5955749130888
+Efferocytosis;0.5768126053456073;0.6091133768485943
+Circadian entrainment;0.5819325032041112;0.6043219421828383
+Tryptophan metabolism;0.5964903790214638;0.6116498829023438
+Olfactory transduction;0.5964903790214638;0.6116498829023438
+Citrate cycle (TCA cycle);0.5964903790214638;0.6116498829023438
+Antifolate resistance;0.5964903790214638;0.6116498829023438
+Proteoglycans in cancer;0.5984784236908809;0.6344637139483462
+Relaxin signaling pathway;0.6052900053205565;0.40700183581928645
+Autophagy-other;0.6209936314054784;0.6361955069552958
+Alanine aspartate and glutamate metabolism;0.6209936314054784;0.6361955069552958
+Cellular senescence;0.6292565973005331;0.6609515491407266
+Ether lipid metabolism;0.6326825098084516;0.6478812840958647
+SNARE interactions in vesicular transport;0.6326825098084516;0.6478812840958647
+Non-alcoholic fatty liver disease;0.6403303133638744;0.6718166862561505
+Melanogenesis;0.6470903703331169;0.6691516026598777
+Arachidonic acid metabolism;0.6549918165609372;0.6701407287383432
+Homologous recombination;0.6656340198680436;0.6807380001698664
+Fluid shear stress and atherosclerosis;0.6745849043405406;0.701190624963383
+Pyruvate metabolism;0.6759485515873813;0.6909954138190273
+Ferroptosis;0.6759485515873813;0.6909954138190273
+Ovarian steroidogenesis;0.6759485515873813;0.3217285224492345
+Apelin signaling pathway;0.680417760191597;0.7068887790187428
+FoxO signaling pathway;0.680417760191597;0.7068887790187428
+Cholesterol metabolism;0.685945482184511;0.7009238498825836
+Endocrine and other factor-regulated calcium reabsorption;0.685945482184511;0.7009238498825836
+Cocaine addiction;0.685945482184511;0.7009238498825836
+Inflammatory mediator regulation of TRP channels;0.6904856118369694;0.711927726274649
+Fc gamma R-mediated phagocytosis;0.703941410577094;0.7251205777538998
+Hormone signaling;0.7084171696554347;0.7341338558616661
+Leukocyte transendothelial migration;0.710484893763994;0.7315234081284925
+Arginine and proline metabolism;0.7141267943936158;0.728838945149059
+Glucagon signaling pathway;0.7169070337708515;0.7377991792989939
+Prion disease;0.7229593803586611;0.758054809576028
+Colorectal cancer;0.7232090842571398;0.7439494396242672
+Alcoholism;0.7242929420710602;0.7494996623932435
+Drug metabolism-other enzymes;0.731497481137758;0.7459884453015504
+Regulation of lipolysis in adipocytes;0.739783630840622;0.7541527854781864
+Endocrine resistance;0.7414077825973857;0.7616630895180109
+Cortisol synthesis and secretion;0.747814532584899;0.4143502184316728
+Renin secretion;0.747814532584899;0.7620551707583378
+Aminoacyl-tRNA biosynthesis;0.747814532584899;0.7620551707583378
+Valine leucine and isoleucine degradation;0.747814532584899;0.7620551707583378
+Ras signaling pathway;0.7559098460491557;0.783360613875023
+Glycolysis/Gluconeogenesis;0.7631417445035498;0.7771073688680914
+T cell receptor signaling pathway;0.7694636657190658;0.7888277401364823
+Chemical carcinogenesis-receptor activation;0.7767588995536705;0.7998201345508258
+Gastric acid secretion;0.7775390568122842;0.45828930017968406
+Focal adhesion;0.7798421126045438;0.8059840085908667
+Fc epsilon RI signaling pathway;0.7844067350444306;0.7979222170459487
+Hepatocellular carcinoma;0.7895614090540257;0.8119829662449607
+Ubiquitin mediated proteolysis;0.7895614090540257;0.8119829662449607
+Estrogen signaling pathway;0.7948329829417704;0.8132288503162388
+Salivary secretion;0.7975137196466624;0.8107091571971765
+Insulin secretion;0.8098252774832915;0.8226883469106596
+N-Glycan biosynthesis;0.8098252774832915;0.8226883469106596
+Acute myeloid leukemia;0.8098252774832915;0.8226883469106596
+Purine metabolism;0.8177040817427548;0.8350816719800371
+Thyroid hormone signaling pathway;0.8177040817427548;0.8350816719800371
+Central carbon metabolism in cancer;0.821389595109226;0.8339107250031345
+Synaptic vesicle cycle;0.821389595109226;0.8339107250031345
+GABAergic synapse;0.821389595109226;0.8339107250031345
+Cardiac muscle contraction;0.8322519451550556;0.8444240234302063
+AMPK signaling pathway;0.842119406602591;0.8582409654816278
+Sphingolipid signaling pathway;0.842119406602591;0.8582409654816278
+Phospholipase D signaling pathway;0.8531820753760148;0.8686713324131773
+Adrenergic signaling in cardiomyocytes;0.8601599907923051;0.8752285302542359
+Renal cell carcinoma;0.8653334724397224;0.876257369379091
+Oxytocin signaling pathway;0.8668334764819245;0.8814830193506767
+Inositol phosphate metabolism;0.8694946932656871;0.8802397581444094
+Aldosterone synthesis and secretion;0.8812239558777034;0.645904772094504
+Rap1 signaling pathway;0.8819302126137099;0.8980812517172319
+cGMP-PKG signaling pathway;0.887952562751663;0.9011604745957437
+EGFR tyrosine kinase inhibitor resistance;0.8884528166082591;0.8983127196645441
+Lysosome;0.8933909849408781;0.9061968678179739
+RNA degradation;0.8952424991885158;0.9047549701554165
+GnRH signaling pathway;0.8952424991885158;0.9047549701554165
+Pancreatic cancer;0.8984810360194821;0.907821655670711
+ErbB signaling pathway;0.8984810360194821;0.907821655670711
+Peroxisome;0.9016196378341981;0.9107897736237979
+Cholinergic synapse;0.9046613827850716;0.9136624865487578
+Glutamatergic synapse;0.9132348557486616;0.921738320456297
+Pathways of neurodegeneration-multiple diseases;0.9229028768320812;0.9408471647414072
+mTOR signaling pathway;0.9250995620815392;0.9352657937587616
+Choline metabolism in cancer;0.9281417980188543;0.9356978275531113
+Phosphatidylinositol signaling system;0.9281417980188543;0.9356978275531113
+Glycerophospholipid metabolism;0.9281417980188543;0.9356978275531113
+Small cell lung cancer;0.9366304146894735;0.943593854518482
+Vascular smooth muscle contraction;0.9423332131104184;0.9488738439649144
+Autophagy-animal;0.9564827858478968;0.9633941668272887
+ATP-dependent chromatin remodeling;0.9565473091794023;0.961933085715172
+Dopaminergic synapse;0.9578928295191381;0.9631607637173468
+Mitophagy-animal;0.9578928295191381;0.9631607637173468
+Protein processing in endoplasmic reticulum;0.9597771985929773;0.9662966212210272
+Oocyte meiosis;0.9640216858052744;0.9687310965274244
+Alzheimer disease;0.971333121572874;0.9782865452117657
+Insulin signaling pathway;0.9728966957343211;0.9767242867954324
+Biosynthesis of cofactors;0.9728966957343211;0.9767242867954324
+Endocytosis;0.9744388561600954;0.9797382196858099
+Diabetic cardiomyopathy;0.9750507646290766;0.9795781648255304
+Spinocerebellar ataxia;0.9753395251694242;0.9789063758833935
+Parkinson disease;0.9778825877794058;0.9826035015040848
+Regulation of actin cytoskeleton;0.9787617567132804;0.98275130503634
+Cell cycle;0.9897955968691335;0.9915905742319601
+Thermogenesis;0.9898114663863744;0.9920129220458649
+Chemical carcinogenesis-reactive oxygen species;0.9979622670673487;0.9984310789019573
+Amyotrophic lateral sclerosis;0.9995202433453656;0.9996740571440197
+Phototransduction;1.0;1.0
+Serotonergic synapse;1.0;1.0
+Motor proteins;1.0;1.0
+Sulfur relay system;1.0;1.0
+p53 signaling pathway;1.0;1.0
+Long-term potentiation;1.0;1.0
+Circadian rhythm;1.0;1.0
+Renin-angiotensin system;1.0;1.0
+Ubiquinone and other terpenoid-quinone biosynthesis;1.0;1.0
+Arginine biosynthesis;1.0;1.0
+Fatty acid elongation;1.0;1.0
+Hedgehog signaling pathway;1.0;1.0
+VEGF signaling pathway;1.0;1.0
+Taste transduction;1.0;0.5276439664083049
+Long-term depression;1.0;1.0
+Non-homologous end-joining;1.0;1.0
+Mismatch repair;1.0;1.0
+Nucleotide excision repair;1.0;1.0
+Protein export;1.0;1.0
+Virion-Ebolavirus Lyssavirus and Morbillivirus;1.0;1.0
+Virion-Hepatitis viruses;1.0;1.0
+Virion-Lassa virus and SFTS virus;1.0;1.0
+Thyroid hormone synthesis;1.0;1.0
+Base excision repair;1.0;1.0
+Neurotrophin signaling pathway;1.0;1.0
+Retrograde endocannabinoid signaling;1.0;1.0
+Progesterone-mediated oocyte maturation;1.0;1.0
+Ribosome;1.0;1.0
+Nucleocytoplasmic transport;1.0;1.0
+mRNA surveillance pathway;1.0;1.0
+GnRH secretion;1.0;1.0
+Aldosterone-regulated sodium reabsorption;1.0;1.0
+Type II diabetes mellitus;1.0;1.0
+Vasopressin-regulated water reabsorption;1.0;1.0
+RNA polymerase;1.0;1.0
+Polycomb repressive complex;1.0;1.0
+Basal transcription factors;1.0;1.0
+DNA replication;1.0;1.0
+Biosynthesis of nucleotide sugars;1.0;1.0
+2-Oxocarboxylic acid metabolism;1.0;1.0
+Biosynthesis of amino acids;1.0;1.0
+Ribosome biogenesis in eukaryotes;1.0;1.0
+Platinum drug resistance;1.0;1.0
+Fat digestion and absorption;1.0;1.0
+Bile secretion;1.0;0.7459884453015504
+Hippo signaling pathway-multiple species;1.0;1.0
+Pentose phosphate pathway;1.0;1.0
+Fructose and mannose metabolism;1.0;1.0
+Pentose and glucuronate interconversions;1.0;1.0
+Spliceosome;1.0;1.0
+Adherens junction;1.0;1.0
+Galactose metabolism;1.0;1.0
+Ascorbate and aldarate metabolism;1.0;1.0
+Gap junction;1.0;1.0
+Tight junction;1.0;1.0
+Longevity regulating pathway-multiple species;1.0;1.0
+Apoptosis-multiple species;1.0;1.0
+Longevity regulating pathway;1.0;1.0
+Oxidative phosphorylation;1.0;1.0
+Nitrogen metabolism;1.0;0.3013316755785132
+Sulfur metabolism;1.0;1.0
+Metabolism of xenobiotics by cytochrome P450;1.0;1.0
+Drug metabolism-cytochrome P450;1.0;1.0
+Huntington disease;1.0;1.0
+Biosynthesis of unsaturated fatty acids;1.0;1.0
+Bacterial invasion of epithelial cells;1.0;1.0
+Morphine addiction;1.0;1.0
+Carbohydrate digestion and absorption;1.0;1.0
+Collecting duct acid secretion;1.0;0.495790018508559
+Vibrio cholerae infection;1.0;1.0
+Carbon metabolism;1.0;1.0
+Folate transport and metabolism;1.0;1.0
+Cobalamin transport and metabolism;1.0;1.0
+Retinol metabolism;1.0;1.0
+Terpenoid backbone biosynthesis;1.0;1.0
+Glycosylphosphatidylinositol (GPI)-anchor biosynthesis;1.0;1.0
+Sphingolipid metabolism;1.0;1.0
+Glycosphingolipid biosynthesis-ganglio series;1.0;1.0
+Glyoxylate and dicarboxylate metabolism;1.0;1.0
+Glycosaminoglycan biosynthesis-chondroitin sulfate/dermatan sulfate;1.0;1.0
+Glycerolipid metabolism;1.0;1.0
+Biosynthesis of various nucleotide sugars;1.0;1.0
+Porphyrin metabolism;1.0;1.0
+Riboflavin metabolism;1.0;1.0
+Thiamine metabolism;1.0;1.0
+Propanoate metabolism;1.0;1.0
+One carbon pool by folate;1.0;1.0
+Lipoic acid metabolism;1.0;1.0
+Pantothenate and CoA biosynthesis;1.0;1.0
+Vitamin B6 metabolism;1.0;1.0
+Folate biosynthesis;1.0;1.0
+Starch and sucrose metabolism;1.0;1.0
+Various types of N-glycan biosynthesis;1.0;1.0
+Mucin type O-glycan biosynthesis;1.0;1.0
+Other glycan degradation;1.0;1.0
+Other types of O-glycan biosynthesis;1.0;1.0
+Glycosaminoglycan degradation;1.0;1.0
+Amino sugar and nucleotide sugar metabolism;1.0;1.0
+Mannose type O-glycan biosynthesis;1.0;1.0
+Glycosaminoglycan biosynthesis-keratan sulfate;1.0;1.0
+Chronic myeloid leukemia;1.0;1.0
+Glioma;1.0;1.0
+Prostate cancer;1.0;1.0
+Endometrial cancer;1.0;1.0
+Melanoma;1.0;1.0
+Chemical carcinogenesis-DNA adducts;1.0;1.0
+MicroRNAs in cancer;1.0;1.0
+beta-Alanine metabolism;1.0;1.0
+Phosphonate and phosphinate metabolism;1.0;1.0
+Selenocompound metabolism;1.0;1.0
+Histidine metabolism;1.0;1.0
+Glycine serine and threonine metabolism;1.0;1.0
+Lysine degradation;1.0;1.0
