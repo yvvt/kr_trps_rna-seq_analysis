@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 
 from data_loader import infer_sample_groups
 from enrichment import parse_gmt, load_id_mapping, map_symbols, ora_by_direction
-from plotter import make_display_labels, plot_volcano, plot_heatmap, plot_pca,plot_enrichment_dotplot, plot_enrichment_network
+from plotter import make_display_labels, plot_volcano, plot_heatmap, plot_pca,plot_enrichment_dotplot
 
 TAG = "MY1-Fat_OM1"
 OUT = rf"D:\bmstu\5semestr\КР_ТРПС\out\{TAG}"

@@ -14,10 +14,38 @@ from analyzer import run_deg_analysis
 from enrichment import parse_gmt, load_id_mapping, map_symbols, ora_by_direction
 
 
+import re
+
+_RE_ENSG = re.compile(r"^ENSG\d{11}$", re.IGNORECASE)
+_RE_ENTREZ = re.compile(r"^\d+$")
+
+
+def _id_space(ids, sample: int = 1000) -> str:
+    """@brief Пространство идентификаторов по формату: ensembl / entrez / symbol.
+    Класс определяется долей строк образца, подходящих под шаблон; сравнение
+    классов не зависит ни от размера матрицы, ни от полноты покрытия генома
+    базой путей (в отличие от доли пересечения множеств).
+    @param ids     iterable идентификаторов (ключи GMT или индекс матрицы);
+    @param sample  размер образца для оценки (полный перебор не нужен).
+    """
+    it = [str(i) for i in list(ids)[:sample]]
+    if not it:
+        return "symbol"
+    n_ensg = sum(1 for x in it if _RE_ENSG.match(x))
+    n_entrez = sum(1 for x in it if _RE_ENTREZ.match(x))
+    if n_ensg * 2 >= len(it):
+        return "ensembl"
+    if n_entrez * 2 >= len(it):
+        return "entrez"
+    return "symbol"
+
+
 def resolve_mapping(gene_sets: dict, index, mapping_path: str, log) -> dict:
-    """@brief  Выбор маппинга GMT->индекс матрицы без ручного переключателя.
-    Если ключи GMT сами совпадают с ID матрицы (случай idep_KEGG.gmt в ваших прогонах),
-    возвращается тождественный маппинг; иначе читается файл Ensembl->symbol.
+    """@brief  Выбор маппинга GMT->индекс матрицы по пространству идентификаторов.
+    Если ключи GMT и индекс матрицы лежат в одном пространстве - маппинг
+    тождественный (случай idep_KEGG.gmt); если в разных - читается файл
+    маппинга, при необходимости в обратную сторону. Пересечение множеств
+    используется только как контроль и как строка протокола.
     @param gene_sets     результат parse_gmt;
     @param index         индекс матрицы/таблицы результатов (все протестированные гены);
     @param mapping_path  путь к TSV/CSV маппинга (может быть пустым);
@@ -28,15 +56,35 @@ def resolve_mapping(gene_sets: dict, index, mapping_path: str, log) -> dict:
     for gs in gene_sets.values():
         union |= gs["genes"]
     idx = {str(i) for i in index}
-    if union and len(union & idx) >= 0.5 * len(union):
-        log("Ключи GMT совпадают с ID матрицы: применён тождественный маппинг.")
+    if not union or not idx:
+        raise ValueError("Пустая база путей или пустой индекс матрицы: "
+                         "выбор маппинга невозможен.")
+    space_gmt, space_idx = _id_space(union), _id_space(idx)
+    inter = union & idx
+    log(f"Пространства имён: GMT={space_gmt}, матрица={space_idx}; "
+        f"пересечение {len(inter)} "
+        f"({len(inter) / len(union):.0%} GMT, {len(inter) / len(idx):.0%} матрицы).")
+    if space_gmt == space_idx:
+        if not inter:
+            raise ValueError(
+                f"Формат идентификаторов совпадает ({space_gmt}), но GMT и матрица "
+                f"не пересекаются: проверьте организм и версию базы путей.")
+        log("Ключи GMT и ID матрицы в одном пространстве: тождественный маппинг.")
         return {g: g for g in idx}
     if not mapping_path:
-        raise ValueError("Ключи GMT не совпадают с ID матрицы, "
-                         "а файл маппинга в настройках не указан.")
-    mapping = load_id_mapping(mapping_path)
+        raise ValueError(
+            f"Ключи GMT ({space_gmt}) и ID матрицы ({space_idx}) из разных "
+            f"пространств, а файл маппинга в настройках не указан.")
+    mapping = load_id_mapping(mapping_path)          # по построению: ensembl -> symbol
+    if space_gmt == "ensembl" and space_idx == "symbol":
+        mapping = {v: k for k, v in mapping.items()}  # обратное направление
     covered = len(idx & set(mapping))
     log(f"Маппинг загружен: пар {len(mapping)}; покрытие матрицы {covered}/{len(idx)}.")
+    probe = {mapping.get(i) for i in idx} & union
+    if not probe:
+        raise ValueError(
+            "Маппинг не переводит ID матрицы в пространство ключей GMT: "
+            "проверьте согласованность файла маппинга и базы путей.")
     return mapping
 
 
@@ -112,11 +160,11 @@ class OraWorker(_WorkerBase):
 
     def run(self) -> None:
         try:
-            self.log.emit(f"Этап 3: чтение базы путей {self._cfg.gmt_path} ...")
-            gene_sets = parse_gmt(self._cfg.gmt_path)
+            self.log.emit(f"Этап 3: чтение базы путей {self._cfg.gmt_file()} ...")
+            gene_sets = parse_gmt(self._cfg.gmt_file())
             self.log.emit(f"Наборов путей: {len(gene_sets)}.")
             mapping = resolve_mapping(gene_sets, self._index,
-                                      self._cfg.mapping_path, self.log.emit)
+                                      self._cfg.mapping_file(), self.log.emit)
             background = map_symbols(self._index, mapping)
             self.log.emit(f"Фон ORA (ключей GMT): {len(background)}.")
             kwargs = {}
@@ -128,6 +176,11 @@ class OraWorker(_WorkerBase):
                               "используются значения по умолчанию модуля enrichment.")
             ora_df = ora_by_direction(self._deg, mapping, background, gene_sets,
                                       lfc_col="log2FC", **kwargs)
+            if ora_df.empty:
+                raise ValueError(
+                    "пустая таблица ORA: ключи фона и ключи множеств GMT не "
+                    "пересекаются (проверьте согласованность типов ключей: оба "
+                    "в символах либо оба в ID матрицы; для файлов idep ключи - ID матрицы).")
             n_sig = int((ora_df["qvalue"] < self._cfg.fdr_cutoff).sum())
             self.log.emit(f"Этап 3 завершён: строк {len(ora_df)}, значимых путей {n_sig}.")
             self.done.emit(ora_df, mapping)

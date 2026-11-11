@@ -128,17 +128,26 @@ def ora(sig_symbols: set, background_symbols: set, gene_sets: dict,
                      'set_size': K, 'overlap': k, 'deg_size': n, 'background_size': N,
                      'fold_enrichment': fe, 'pvalue': p,
                      'overlap_genes': ';'.join(sorted(s & sig))})
-    res = pd.DataFrame(rows).sort_values('pvalue').reset_index(drop=True)
+    cols = ['pathway', 'description', 'set_size', 'overlap', 'deg_size',
+            'background_size', 'fold_enrichment', 'pvalue', 'overlap_genes']
+    res = pd.DataFrame(rows, columns=cols).sort_values('pvalue').reset_index(drop=True)
     res['qvalue'] = bh_adjust(res['pvalue'].to_numpy())
-    return res
+    # Порядок вывода: значимость прежде описательных полей, список генов последним.
+    # Воспринимаемые колонки таблицы после ora_by_direction:
+    # № (вертикальный заголовок), direction, pathway, qvalue, pvalue, fold_enrichment, …, overlap_genes.
+    order = ['pathway', 'qvalue', 'pvalue', 'fold_enrichment', 'description',
+             'set_size', 'overlap', 'deg_size', 'background_size', 'overlap_genes']
+    return res[order]
 
 def ora_by_direction(deg: pd.DataFrame, mapping: dict, background: set,
-                     gene_sets: dict, lfc_col: str = 'log2FC') -> pd.DataFrame:
+                     gene_sets: dict, lfc_col: str = 'log2FC',
+                     min_size: int = MIN_SET_SIZE,
+                     max_size: int = MAX_SET_SIZE) -> pd.DataFrame:
     """@brief ORA раздельно по up- и down-генам (структура таблицы iDEP DEG->Enrichment)."""
     frames = []
     for direction, mask in (('Up', deg[lfc_col] > 0), ('Down', deg[lfc_col] < 0)):
         sig = map_symbols(deg.index[mask], mapping)
-        res = ora(sig, background, gene_sets)
+        res = ora(sig, background, gene_sets, min_size=min_size, max_size=max_size)
         res.insert(0, 'direction', direction)
         frames.append(res)
     return pd.concat(frames, ignore_index=True)

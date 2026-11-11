@@ -9,8 +9,9 @@ from PyQt5.QtWidgets import (QDialog, QTabWidget, QWidget, QFormLayout, QVBoxLay
                              QHBoxLayout, QLineEdit, QDoubleSpinBox, QSpinBox, QCheckBox,
                              QPushButton, QDialogButtonBox, QFileDialog)
 
-from config import AppConfig
+from config import AppConfig, APP_DIR, resolve_path, relativize_path
 
+import os
 
 class _PathRow(QWidget):
     """@brief Строка 'путь + кнопка обзора' для файловых настроек."""
@@ -28,7 +29,10 @@ class _PathRow(QWidget):
         lay.addWidget(btn)
 
     def _browse(self, caption: str, filt: str) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, caption, self.edit.text(), filt)
+        start = resolve_path(self.edit.text())
+        if not os.path.isdir(os.path.dirname(start)):
+            start = APP_DIR
+        path, _ = QFileDialog.getOpenFileName(self, caption, start, filt)
         if path:
             self.edit.setText(path)
 
@@ -106,8 +110,8 @@ class SettingsDialog(QDialog):
         c.min_libraries = self.min_lib.value()
         c.prior_count = self.prior.value()
         c.use_cache = self.cache.isChecked()
-        c.gmt_path = self.gmt.text()
-        c.mapping_path = self.mapping.text()
+        c.gmt_path = relativize_path(self.gmt.text())
+        c.mapping_path = relativize_path(self.mapping.text())
         c.min_set_size = self.min_set.value()
         c.max_set_size = self.max_set.value()
         c.top_annot = self.top_annot.value()

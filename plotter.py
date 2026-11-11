@@ -136,6 +136,23 @@ _CMAP_DIV = LinearSegmentedColormap.from_list(
     "blue_white_red", ["#1F77B4", "#FFFFFF", "#D62728"]
 )
 
+def _make_heatmap_relayout(max_row_chars: int, max_col_chars: int):
+    """@brief  Замыкание пересчёта полей clustermap при смене размера фигуры.
+    Оси clustermap размещены вручную (seaborn), layout-движки их не обслуживают;
+    без пересчёта метки фиксированного кегля при сжатии полотна выходили бы за
+    уменьшающиеся поля. Потребности меток в дюймах постоянны, доли - пересчитываются.
+    @param max_row_chars  максимальная длина метки строки (справа);
+    @param max_col_chars  максимальная длина метки столбца (повёрнута на 90).
+    @return callable(fig), вызываемый при создании и при каждом ресайзе полотна.
+    """
+    def relayout(fig) -> None:
+        W, H = fig.get_size_inches()
+        row_in = 0.15 + 0.062 * max_row_chars   # место под метки строк справа
+        col_in = 0.45 + 0.062 * max_col_chars   # повёрнутые метки образцов + xlabel
+        right = max(0.60, 1.0 - row_in / W)
+        bottom = max(0.12, min(0.50, col_in / H))
+        fig.subplots_adjust(top=0.93, bottom=bottom, left=0.16, right=right)
+    return relayout
 
 def plot_heatmap(
     logcpm: pd.DataFrame,
@@ -195,14 +212,9 @@ def plot_heatmap(
         cg.fig.suptitle(title or f"Top-{len(deg)} DEG heatmap (z-score)", y=0.98)
         max_row = max((len(str(s)) for s in z.index), default=0)
         max_col = max((len(str(s)) for s in z.columns), default=0)
-        W, H = cg.fig.get_size_inches()
-        row_in = 0.15 + 0.062 * max_row          # место под метки строк справа
-        col_in = 0.45 + 0.062 * max_col          # повёрнутые на 90 метки образцов + xlabel
-        right = max(0.60, 1.0 - row_in / W)
-        bottom = max(0.12, min(0.50, col_in / H))
-        cg.fig.subplots_adjust(top=0.93, bottom=bottom, left=0.16, right=right)
-        cg.fig._embed_scroll = True              # в GUI - без масштабирования, в QScrollArea
-    return cg.fig
+        cg.fig._relayout = _make_heatmap_relayout(max_row, max_col)
+        cg.fig._relayout(cg.fig)          # первичная раскладка по Creation-размеру
+        return cg.fig                     # флаг _embed_scroll больше не ставится
 
 
 # ---------------------------------------------------------------------------

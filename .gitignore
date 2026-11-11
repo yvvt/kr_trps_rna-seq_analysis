@@ -1,4 +1,9 @@
-*.txt
+чаты с нейронкой
 документы
 __pycache__
+build
+build_env
+dist
 lib
+RNA-seq_DEG_Analyzer.spec
+all_project.txt
