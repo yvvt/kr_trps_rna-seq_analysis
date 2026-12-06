@@ -1,220 +1,116 @@
-\# RNA-seq DEG Analyzer
+# RNA-seq DEG Analyzer
 
+Десктопное приложение для анализа дифференциальной экспрессии генов (RNA-seq) с визуализацией и анализом обогащения путей. Курсовая работа по ТРПС, 5 семестр. Датасет-пример взят из `GSE280361` на странице `https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280361`
 
+## Структура проекта
 
-Десктопное приложение для анализа дифференциальной экспрессии генов (RNA-seq) с визуализацией и анализом обогащения путей. Курсовая работа по ТРПС, 5 семестр.
-
-
-
-\## Структура проекта
-
-
-
-\### Корневые файлы (код)
-
-
+### Корневые файлы (код)
 
 | Файл | Назначение |
-
 |------|-----------|
-
 | `.gitignore` | Игнорирование файлов |
-
 | `analyzer.py` | DESeq2 анализ |
-
-| `concat\_csv.py` | Склейка CSV |
-
+| `concat_csv.py` | Склейка CSV |
 | `config.py` | Настройки приложения |
-
-| `data\_loader.py` | Загрузка матрицы |
-
+| `data_loader.py` | Загрузка матрицы |
 | `enrichment.py` | ORA обогащение |
-
 | `main.py` | Точка входа |
-
-| `ora\_idep\_compare.py` | Сравнение enrichment-таблиц |
-
+| `ora_idep_compare.py` | Сравнение enrichment-таблиц |
 | `plotter.py` | Графики визуализации |
-
-| `run\_deg.py` | Прогон этапов 1–2 |
-
-| `run\_ora\_compare.py` | Сравнение ORA |
-
-| `run\_plots.py` | Прогон графиков |
-
+| `run_deg.py` | Прогон этапов 1–2 |
+| `run_ora_compare.py` | Сравнение ORA |
+| `run_plots.py` | Прогон графиков |
 | `settings.json` | Сохранённые настройки |
-
-| `ui\_main\_window.py` | Главное окно |
-
-| `ui\_plots\_window.py` | Окно графиков |
-
-| `ui\_settings\_dialog.py` | Диалог настроек |
-
-| `vis\_network\_plot.py` | Сеть путей (прототип) |
-
+| `ui_main_window.py` | Главное окно |
+| `ui_plots_window.py` | Окно графиков |
+| `ui_settings_dialog.py` | Диалог настроек |
+| `vis_network_plot.py` | Сеть путей (прототип) |
 | `workers.py` | Фоновые потоки |
 
+---
 
-
-\---
-
-
-
-\### `data/` — исходные данные и эталоны iDEP
-
-
+### `data/` — исходные данные и эталоны iDEP
 
 | Файл | Назначение |
-
 |------|-----------|
+| `gens_mapping.csv` | Маппинг iDEP |
+| `GSE280361_counts_heterochronic_WAT_MPS.xlsx` | Counts heterochronic |
+| `GSE280361_counts_OCM_YCM_treated_WAT_MPS.xlsx` | Counts OCM/YCM |
+| `GSE280361_series_matrix.txt` | Несмотря на название,<br>только описание экспериментов |
 
-| `gens\_mapping.csv` | Маппинг iDEP |
-
-| `GSE280361\_counts\_heterochronic\_WAT\_MPS.xlsx` | Counts heterochronic |
-
-| `GSE280361\_counts\_OCM\_YCM\_treated\_WAT\_MPS.xlsx` | Counts OCM/YCM |
-
-| `GSE280361\_counts\_OCM\_YCM\_treated\_WAT\_MPS\_\_cache.csv` | Кэш xlsx |
-
-
-
-\#### `data/Fat\_OM1-FY2/`
-
-
+#### `data/Fat_OM1-FY2/`
 
 | Файл | Назначение |
-
 |------|-----------|
-
-| `deg\_Fat\_OM1\_vs\_FY2.csv` | DEG iDEP (старый) |
-
-| `DEG\_gene\_list\_Fat\_OM1-FY2.csv` | iDEP up-гены |
-
-| `DEG\_gene\_list\_Fat\_OM1-FY2 (1).csv` | iDEP down-гены |
-
+| `deg_Fat_OM1_vs_FY2.csv` | DEG iDEP (старый) |
+| `DEG_gene_list_Fat_OM1-FY2.csv` | iDEP up-гены |
+| `DEG_gene_list_Fat_OM1-FY2 (1).csv` | iDEP down-гены |
 | `enrichment.csv` | iDEP enrichment KEGG |
+| `gs_deg_Fat_OM1_vs_FY2.csv` | DEG символами |
+| `idep_DEG_gene_list_Fat_OM1-FY2.csv` | Склеенный iDEP DEG |
+| `sig_pathways.csv` | iDEP GSEA пути |
 
-| `gs\_deg\_Fat\_OM1\_vs\_FY2.csv` | DEG символами |
-
-| `idep\_DEG\_gene\_list\_Fat\_OM1-FY2.csv` | Склеенный iDEP DEG |
-
-| `sig\_pathways.csv` | iDEP GSEA пути |
-
-
-
-\#### `data/MY1-Fat\_OM1/`
-
-
+#### `data/MY1-Fat_OM1/`
 
 | Файл | Назначение |
-
 |------|-----------|
+| `converted_counts_data.csv` | Маппинг iDEP ID |
+| `DEG_gene_list_MY1-Fat_OM1.csv` | iDEP up-гены |
+| `DEG_gene_list_MY1-Fat_OM1 (1).csv` | iDEP down-гены |
+| `enrichment_gobp.csv` | iDEP GO BP |
+| `enrichment_kegg.csv` | iDEP KEGG enrichment |
+| `idep_DEG_gene_list_MY1-Fat_OM1.csv` | Склеенный iDEP DEG |
+| `sig_pathways.csv` | iDEP GSEA пути |
+| `Up_and_down_genes_DESeq2.csv` | iDEP DESeq2 up/down |
 
-| `converted\_counts\_data.csv` | Маппинг iDEP ID |
+---
 
-| `DEG\_gene\_list\_MY1-Fat\_OM1.csv` | iDEP up-гены |
-
-| `DEG\_gene\_list\_MY1-Fat\_OM1 (1).csv` | iDEP down-гены |
-
-| `enrichment\_gobp.csv` | iDEP GO BP |
-
-| `enrichment\_kegg.csv` | iDEP KEGG enrichment |
-
-| `idep\_DEG\_gene\_list\_MY1-Fat\_OM1.csv` | Склеенный iDEP DEG |
-
-| `sig\_pathways.csv` | iDEP GSEA пути |
-
-| `Up\_and\_down\_genes\_DESeq2.csv` | iDEP DESeq2 up/down |
-
-
-
-\---
-
-
-
-\#### `out/Fat\_OM1-FY2/`
-
-
+#### `out/Fat_OM1-FY2/`
 
 | Файл | Назначение |
-
 |------|-----------|
+| `counts_filtered.csv` | Отфильтрованные счета |
+| `deg_Fat_OM1-FY2.csv` | DEG наш |
+| `gs_deg_Fat_OM1_vs_FY2.csv` | DEG символами |
+| `logcpm_edger.csv` | Log-CPM матрица |
+| `ora_compare.csv` | Сравнение ORA |
+| `ora_compare_Down.csv` | Сравнение Down |
+| `ora_compare_Up.csv` | Сравнение Up |
+| `ora_idep.csv` | ORA по iDEP |
+| `ora_ours.csv` | ORA наш |
+| `results_Fat_OM1-FY2.csv` | Полная таблица результатов |
 
-| `counts\_filtered.csv` | Отфильтрованные счета |
-
-| `deg\_Fat\_OM1-FY2.csv` | DEG наш |
-
-| `gs\_deg\_Fat\_OM1\_vs\_FY2.csv` | DEG символами |
-
-| `logcpm\_edger.csv` | Log-CPM матрица |
-
-| `ora\_compare.csv` | Сравнение ORA |
-
-| `ora\_compare\_Down.csv` | Сравнение Down |
-
-| `ora\_compare\_Up.csv` | Сравнение Up |
-
-| `ora\_idep.csv` | ORA по iDEP |
-
-| `ora\_ours.csv` | ORA наш |
-
-| `results\_Fat\_OM1-FY2.csv` | Полная таблица результатов |
-
-
-
-\#### `out/MY1-Fat\_OM1/`
-
-
+#### `out/MY1-Fat_OM1/`
 
 | Файл | Назначение |
-
 |------|-----------|
-
-| `counts\_filtered.csv` | Отфильтрованные счета |
-
-| `deg\_MY1-Fat\_OM1.csv` | DEG наш |
-
-| `dotplot\_Down.png` | Dotplot Down |
-
-| `dotplot\_Down.svg` | Dotplot Down (вектор) |
-
-| `heatmap\_top50.png` | Heatmap топ-50 |
-
-| `heatmap\_top50.svg` | Heatmap (вектор) |
-
-| `logcpm\_edger.csv` | Log-CPM матрица |
-
-| `ora\_by\_direction.csv` | ORA по направлениям |
-
-| `ora\_compare.csv` | Сравнение ORA |
-
-| `ora\_compare\_Down.csv` | Сравнение Down |
-
-| `ora\_compare\_Up.csv` | Сравнение Up |
-
-| `ora\_idep.csv` | ORA по iDEP |
-
-| `ora\_ours.csv` | ORA наш |
-
+| `counts_filtered.csv` | Отфильтрованные счета |
+| `deg_MY1-Fat_OM1.csv` | DEG наш |
+| `dotplot_Down.png` | Dotplot Down |
+| `dotplot_Down.svg` | Dotplot Down (вектор) |
+| `heatmap_top50.png` | Heatmap топ-50 |
+| `heatmap_top50.svg` | Heatmap (вектор) |
+| `logcpm_edger.csv` | Log-CPM матрица |
+| `ora_by_direction.csv` | ORA по направлениям |
+| `ora_compare.csv` | Сравнение ORA |
+| `ora_compare_Down.csv` | Сравнение Down |
+| `ora_compare_Up.csv` | Сравнение Up |
+| `ora_idep.csv` | ORA по iDEP |
+| `ora_ours.csv` | ORA наш |
 | `pca.png` | PCA график |
-
 | `pca.svg` | PCA (вектор) |
-
-| `results\_MY1-Fat\_OM1.csv` | Полная таблица результатов |
-
+| `results_MY1-Fat_OM1.csv` | Полная таблица результатов |
 | `volcano.png` | Volcano график |
-
 | `volcano.svg` | Volcano (вектор) |
 
+---
 
+## Примечание
 
-\---
+1. Папки `data/` и `out/` содержат файлы с похожими именами (например, `deg_*`). 
 
+Различие:
+* В `data/` лежат **экспорты из iDEP** (эталон для сверки).
+* В `out/` — **результаты, сгенерированные данным пайплайном**.
 
-
-\## Примечание
-
-
-
-Папки `data/` и `out/` содержат файлы с похожими именами (например, `deg\_\*`). Различие: в `data/` лежат \*\*экспорты из iDEP\*\* (эталон для сверки), в `out/` — \*\*результаты, сгенерированные данным пайплайном\*\*.
-
+2. В исходном `GSE280361_counts_heterochronic_WAT_MPS.xlsx` образцы были подписаны как "OY1, OY2, ..."; заменил на "OY_1, OY_2, ...".

@@ -7,3 +7,5 @@ dist
 lib
 RNA-seq_DEG_Analyzer.spec
 all_project.txt
+out/*
+!out/*/
